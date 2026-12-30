@@ -53,3 +53,42 @@ git -C /volume1/NasData/enterprise-onprem-ai-agent config user.name "wingwell"
 git -C /volume1/NasData/enterprise-onprem-ai-agent config user.email "wingwell@gmail.com"
 
 
+git -C /volume1/NasData/enterprise-onprem-ai-agent status
+git -C /volume1/NasData/enterprise-onprem-ai-agent diff
+git -C /volume1/NasData/enterprise-onprem-ai-agent add app/main.py docker/Dockerfile
+git -C /volume1/NasData/enterprise-osprey-ai-agent commit -m "feat: add ollama health check endpoint"
+git -C /volume1/NasData/enterprise-onprem-ai-agent push
+git -C /volume1/NasData/enterprise-onprem-ai-agent log --oneline -n 5
+git -C /volume1/NasData/enterprise-onprem-ai-agent restore app/main.py
+git -C /volume1/NasData/enterprise-onprem-ai-agent restore --staged <file>
+git -C /volume1/NasData/enterprise-onprem-ai-agent add <missing-file>
+git -C /volume1/NasData/enterprise-onprem-ai-agent commit --amend --no-edit
+
+
+git -C /volume1/NasData/enterprise-onprem-ai-agent remote set-url origin "https://wingwell:<>@github.com/wingwell/enterprise-onprem-ai-agent.git"
+git -C /volume1/NasData/enterprise-onprem-ai-agent push -u origin main
+
+
+sudo docker build -t enterprise-onprem-ai-agent:0.1 -f /volume1/NasData/enterprise-onprem-ai-agent/docker/Dockerfile /volume1/NasData/enterprise-onprem-ai-agent
+
+
+
+services:
+  api:
+    image: enterprise-onprem-ai-agent:0.1
+    container_name: ai-agent-staging
+    ports:
+      - "9000:9000"
+    restart: unless-stopped
+
+
+
+git config --global credential.helper store
+
+
+
+
+
+
+
+
